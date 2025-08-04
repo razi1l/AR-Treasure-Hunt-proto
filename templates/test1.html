@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>MindAR 3D Model Demo</title>
+    <script src="https://cdn.jsdelivr.net/npm/aframe@1.2.0/dist/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.1.4/dist/mindar-image.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.1.4/dist/mindar-image-aframe.prod.js"></script>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: transparent !important;
+      }
+
+      canvas {
+        background-color: transparent !important;
+      }
+
+      #ar-scene {
+        width: 100vw;
+        height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <a-scene
+      mindar-image="imageTargetSrc: /static/mind/targets.mind"
+      color-space="sRGB"
+      embedded
+      device-orientation-permission-ui="enabled: true"
+      vr-mode-ui="enabled: false"
+      renderer="colorManagement: true; physicallyCorrectLights: true; alpha: true;"
+      background="transparent: true"
+      id="ar-scene"
+    >
+      <a-assets timeout="10000">
+        <a-asset-item id="foxModel" src="/static/assets/clue1.glb"></a-asset-item>
+      </a-assets>
+
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <a-entity mindar-image-target="targetIndex: 0">
+        <a-gltf-model
+          id="model"
+          src="#foxModel"
+          position="0 -0.5 0"
+          scale="0.5 0.5 0.5"
+          rotation="0 0 0"
+          gesture-handler
+        ></a-gltf-model>
+      </a-entity>
+    </a-scene>
+
+    <script>
+      AFRAME.registerComponent("gesture-handler", {
+        init: function () {
+          const model = this.el.object3D;
+          this.rotation = { x: 0, y: 0 };
+          this.isDragging = false;
+          this.lastTouch = null;
+          this.lastDistance = 0;
+
+          const handleTouchStart = (e) => {
+            if (e.touches.length === 1) {
+              this.isDragging = true;
+              this.lastTouch = e.touches[0];
+            } else if (e.touches.length === 2) {
+              this.isDragging = false;
+              this.lastDistance = this.getDistance(e.touches[0], e.touches[1]);
+            }
+          };
+
+          const handleTouchMove = (e) => {
+            if (e.touches.length === 1 && this.isDragging) {
+              const deltaX = e.touches[0].clientX - this.lastTouch.clientX;
+              const deltaY = e.touches[0].clientY - this.lastTouch.clientY;
+              this.rotation.y += deltaX * 0.3;
+              this.rotation.x += deltaY * 0.3;
+              model.rotation.y = THREE.MathUtils.degToRad(this.rotation.y);
+              model.rotation.x = THREE.MathUtils.degToRad(this.rotation.x);
+              this.lastTouch = e.touches[0];
+            } else if (e.touches.length === 2) {
+              const newDistance = this.getDistance(e.touches[0], e.touches[1]);
+              const scaleChange = newDistance / this.lastDistance;
+              model.scale.multiplyScalar(scaleChange);
+              this.lastDistance = newDistance;
+            }
+          };
+
+          const handleTouchEnd = (e) => {
+            this.isDragging = false;
+          };
+
+          document.addEventListener("touchstart", handleTouchStart, { passive: false });
+          document.addEventListener("touchmove", handleTouchMove, { passive: false });
+          document.addEventListener("touchend", handleTouchEnd, { passive: false });
+        },
+
+        getDistance(touch1, touch2) {
+          const dx = touch1.clientX - touch2.clientX;
+          const dy = touch1.clientY - touch2.clientY;
+          return Math.sqrt(dx * dx + dy * dy);
+        }
+      });
+    </script>
+  </body>
+</html>

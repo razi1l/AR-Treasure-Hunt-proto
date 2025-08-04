@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enter Your Name</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      font-size: 18px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      text-align: center;
+    }
+
+    input[type="text"], button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      font-size: 18px;
+      margin-bottom: 15px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #4CAF50;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome to the Treasure Hunt!</h1>
+    <p>Enter your name to begin:</p>
+    <form method="POST" action="/start">
+      <input type="text" name="player_name" placeholder="Your name" required />
+      <button type="submit">Start</button>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Treasure Hunt</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      font-size: 18px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      text-align: center;
+    }
+
+    input[type="text"], button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      font-size: 18px;
+      margin-bottom: 15px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    {% if show_welcome %}
+      <h2>Hello, {{ name }}!</h2>
+    {% endif %}
+
+
+    {% if message %}
+      <div style="background-color: #d4edda; color: #155724; padding: 10px; border-radius: 6px; margin-bottom: 15px; border: 1px solid #c3e6cb;">
+        {{ message }}
+      </div>
+    {% endif %}
+
+    <h1>Question {{ question_number }}</h1>
+    <p>{{ question|safe }}</p>
+
+    <form action="/check" method="POST">
+      <input type="text" name="answer" placeholder="Enter your answer here" required>
+      <button type="submit">Submit Answer</button>
+    </form>
+
+    <button onclick="startAR()">Scan for Clue 🔍</button>
+  </div>
+
+  <script>
+    function startAR() {
+      window.location.href = "/scan";  // Adjust this based on your Flask route
+    }
+  </script>
+</body>
+</html>

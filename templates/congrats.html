@@ -1,0 +1,61 @@
+<!-- templates/congrats.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Correct!</title>
+    <meta http-equiv="refresh" content="1;url={{ url_for('question') }}">
+    <style>
+        body {
+            background-color: #fefefe;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .message {
+            font-size: 3rem;
+            color: green;
+            text-align: center;
+            justify-content: center;
+        }
+        h1 {
+            color: #4CAF50;
+            font-size: 80px;
+            margin-bottom: 20px;
+        }   
+
+        p {
+            font-size: 30px;
+            color: black;
+        }
+        #countdown {
+            font-size: 50px;
+            color: #333;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="message">
+        <h1>🎉 Correct!</h1>
+        <p>Next question coming up in...</p>
+        <div id="countdown">3</div>
+    </div>
+    <script>
+        let seconds = 3;
+        const countdownEl = document.getElementById("countdown");
+
+        const countdown = setInterval(() => {
+            seconds--;
+            countdownEl.textContent = seconds;
+            if (seconds <= 0) {
+                clearInterval(countdown);
+                window.location.href = "{{ url_for('question') }}";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

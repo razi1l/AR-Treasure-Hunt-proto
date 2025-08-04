@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Treasure Hunt Complete</title>
+  <meta http-equiv="refresh" content="3;url={{ url_for('show_leaderboard') }}">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-family: Arial;
+      height: 100vh;
+      margin: 0;
+      background-color: #f0f0f0;
+    }
+
+    h1 {
+      color: #4CAF50;
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎉 Congratulations {{ name }}!</h1>
+    <p>You’ve completed the treasure hunt!</p>
+  </div>
+</body>
+</html>
